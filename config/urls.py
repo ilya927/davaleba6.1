@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from car_app import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('cars/all/',views.get_all),
+    path('cars/one/<int:car_id>/',views.get_one),
+    path('api/v1/cars/make/<str:make>/', views.get_by_make),
+    path('cars/price/<int:min_price>/<int:max_price>/', views.get_by_price_range),
+    path('cars/filter/<int:price>/<int:stock>/', views.get_by_price_less_or_stock_less_then_price),
+
+
 ]
